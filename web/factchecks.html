@@ -1,9 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fact-checks · Newspaper Readers Square</title><meta name="description" content="Every side of the news, with independent fact-checks."><link rel="stylesheet" href="styles.css?v=d661da5e"></head><body>
-<header><div class="wrap"><a class="brand" href="index.html">Newspaper Readers Square</a><nav><a href="/">Stories</a><a href="/?section=business">Business</a><a href="/factchecks">Fact-checks</a><a href="method.html">How it works</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">Newspaper Readers Square</a><nav><a href="/">Stories</a><a href="/?section=business">Business</a><a href="/factchecks">Fact-checks</a><a href="/check">Is this true?</a><a href="/digest">Top 5</a><a href="method.html">How it works</a></nav></div></header>
 <main class="wrap">
+  <div id="fcotd"></div>
   <h1>Latest fact-checks</h1>
   <p class="meta">Published by independent fact-checkers. We link to their work and never re-rate it. Where a fact-check seems to match a story we cover, we link the two.</p>
   <div id="factchecks"><p class="empty">Loading…</p></div>
 </main>
 <footer><div class="wrap">We show headlines and link to the original publishers. Fact-check ratings come from independent fact-checkers, never from us. <a href="method.html#corrections">Report a mistake</a>.</div></footer>
-<script src="config.js?v=d661da5e"></script><script src="daily.js?v=d661da5e"></script><script src="app.js?v=d661da5e"></script><script>NRS.initFactChecks()</script></body></html>
+<script src="config.js?v=d661da5e"></script><script src="daily.js?v=d661da5e"></script><script src="share.js?v=d661da5e"></script><script src="app.js?v=d661da5e"></script><script>NRS.initFactChecks();NRSShare.factCheckOfTheDay(document.getElementById("fcotd"))</script></body></html>

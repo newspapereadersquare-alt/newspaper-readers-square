@@ -51,3 +51,29 @@ header { border-top:4px solid var(--theme-accent, var(--accent)); }
 .tabs .tab { padding:6px 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); text-decoration:none; font-weight:600; font-size:15px; }
 .tabs .tab.on { background:var(--theme-accent, var(--accent)); border-color:var(--theme-accent, var(--accent)); color:#fff; }
 .tabs.sub .tab { font-size:13px; padding:4px 12px; font-weight:500; }
+
+/* ---------- Sharing ---------- */
+.share { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:12px 0; }
+.share-label { color:var(--muted); font-size:14px; margin-right:2px; }
+.share-btn { display:inline-block; font:inherit; font-size:14px; font-weight:600; padding:6px 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); text-decoration:none; cursor:pointer; }
+.share-btn:hover { text-decoration:none; filter:brightness(.97); }
+.share-btn.wa { background:#25d366; border-color:#25d366; color:#08331a; }
+.share-btn.x { background:#111; border-color:#111; color:#fff; }
+.share-btn.fb { background:#1877f2; border-color:#1877f2; color:#fff; }
+.share-mini.wa { color:#128c4a; font-weight:600; text-decoration:none; }
+.fcotd { border-left:6px solid var(--theme-accent, var(--accent)); background:var(--theme-bg, #fff); }
+.fcotd-kicker { text-transform:uppercase; letter-spacing:.06em; font-size:12px; font-weight:800; color:var(--theme-accent, var(--accent)); }
+.fcotd h2 { margin:6px 0; font-size:21px; }
+.fcotd h2 a { color:var(--theme-ink, var(--ink)); }
+.fcotd-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.fcotd-actions .share { margin:0; }
+.small { font-size:12px; }
+
+/* ---------- "Is this true?" box and digest ---------- */
+.checkbox label { display:block; margin-bottom:8px; }
+.checkrow { display:flex; gap:8px; }
+.checkrow input { flex:1 1 auto; min-width:0; font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:8px; }
+.checkrow button { font:inherit; font-weight:700; padding:10px 18px; border:0; border-radius:8px; background:var(--theme-accent, var(--accent)); color:#fff; cursor:pointer; }
+.digest-n { display:inline-block; min-width:1.6em; text-align:center; border-radius:6px; background:var(--theme-accent, var(--accent)); color:#fff; font-size:16px; margin-right:4px; }
+.follow { text-align:center; }
+.follow .share-btn { margin:4px; }

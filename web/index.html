@@ -1,7 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Newspaper Readers Square: every side of the news</title><meta name="description" content="Every side of the news, with independent fact-checks."><link rel="stylesheet" href="styles.css?v=d661da5e"></head><body>
-<header><div class="wrap"><a class="brand" href="index.html">Newspaper Readers Square</a><nav><a href="/">Stories</a><a href="/?section=business">Business</a><a href="/factchecks">Fact-checks</a><a href="method.html">How it works</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">Newspaper Readers Square</a><nav><a href="/">Stories</a><a href="/?section=business">Business</a><a href="/factchecks">Fact-checks</a><a href="/check">Is this true?</a><a href="/digest">Top 5</a><a href="method.html">How it works</a></nav></div></header>
 <main class="wrap">
   <div id="hero"></div>
+  <form class="card checkbox" action="/check" method="get">
+    <label for="home-q"><strong>Is this true?</strong> Paste a WhatsApp message, rumour or link and see what fact-checkers found.</label>
+    <div class="checkrow"><input id="home-q" name="q" type="search" placeholder="e.g. Government to pay every student N50,000" required><button type="submit">Check</button></div>
+  </form>
   <div id="sections"></div>
   <details class="card prefbox">
     <summary>Choose your regional mix</summary>
@@ -9,6 +13,7 @@
     <div class="prefs" id="prefs"></div>
   </details>
   <div id="stories"><p class="empty">Loading stories…</p></div>
+  <div id="follow"></div>
 </main>
 <footer><div class="wrap">We show headlines and link to the original publishers. Fact-check ratings come from independent fact-checkers, never from us. <a href="method.html#corrections">Report a mistake</a>.</div></footer>
-<script src="config.js?v=d661da5e"></script><script src="daily.js?v=d661da5e"></script><script src="app.js?v=d661da5e"></script><script>NRS.initHome()</script></body></html>
+<script src="config.js?v=d661da5e"></script><script src="daily.js?v=d661da5e"></script><script src="share.js?v=d661da5e"></script><script src="app.js?v=d661da5e"></script><script src="digest.js?v=d661da5e"></script><script>NRS.initHome();NRSDigest.follow(document.getElementById("follow"))</script></body></html>
