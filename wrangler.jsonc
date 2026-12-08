@@ -1,11 +1,41 @@
 // Cloudflare Worker that serves the website in ./web as static files.
+// A small script (worker/index.js) handles only the routes in run_worker_first:
+// story link previews, the sitemap, robots.txt, the RSS feed and the "Is this true?" search.
 {
   "name": "newspaper-readers-square",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": true,
   "assets": {
     "directory": "./web",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/",
+      "/index.html",
+      "/story*",
+      "/factchecks*",
+      "/check*",
+      "/digest*",
+      "/sitemap.xml",
+      "/robots.txt",
+      "/feed.xml",
+      "/api/*"
+    ]
+  },
+  // Public, read-only database settings (the same ones the website uses in web/config.js).
+  "vars": {
+    "SUPABASE_URL": "https://mprhozdryptsvxbvspcv.supabase.co",
+    "SUPABASE_KEY": "sb_publishable_7e_5rgZ3xaFiBsCsGS3k-w_jMmGU079"
+  },
+  // Branch previews read the same public, read-only data.
+  "previews": {
+    "vars": {
+      "SUPABASE_URL": "https://mprhozdryptsvxbvspcv.supabase.co",
+      "SUPABASE_KEY": "sb_publishable_7e_5rgZ3xaFiBsCsGS3k-w_jMmGU079"
+    }
   }
+  // Optional secret, set in the Cloudflare dashboard (Worker > Settings > Variables and Secrets):
+  // GOOGLE_FACTCHECK_API_KEY, so "Is this true?" also searches Google's index of fact-checks.
 }

@@ -10,6 +10,7 @@ Every side of the news, with independent fact-checks. Groups global coverage of 
 | `pipeline/sources.yaml` | The outlet list: country, region, ownership |
 | `db/schema.sql` | Database tables, public read-only rules, and the story summary view |
 | `web/` | The website: plain HTML/CSS/JS, no build step |
+| `worker/index.js` | Small Cloudflare Worker script: story link previews and titles for WhatsApp/Google, sitemap, robots.txt, RSS feed (`/feed.xml`), and the Google fact-check search behind "Is this true?" |
 | `.github/workflows/pipeline.yml` | Runs the pipeline every 30 minutes on GitHub Actions |
 
 ## Setup (one time)
@@ -20,7 +21,7 @@ Every side of the news, with independent fact-checks. Groups global coverage of 
    - `GOOGLE_FACTCHECK_API_KEY` (optional): a Google Cloud API key with the Fact Check Tools API enabled.
    Then open the Actions tab and run "News pipeline" once by hand.
 3. **Website:** fill in `web/config.js` with the Supabase project URL and anon key (Settings > API). The anon key is safe to publish: the database only lets it read.
-4. **Cloudflare:** create a Worker connected to this GitHub repository (deploy command `npx wrangler deploy`). `wrangler.jsonc` tells it to serve the `web` folder. Every push to `main` redeploys the site.
+4. **Cloudflare:** create a Worker connected to this GitHub repository (deploy command `npx wrangler deploy`). `wrangler.jsonc` tells it to serve the `web` folder. Every push to `main` redeploys the site. Optional: add the secret `GOOGLE_FACTCHECK_API_KEY` to the Worker too, so "Is this true?" also searches Google's fact-check index.
 
 ## Testing locally
 

@@ -67,6 +67,16 @@ function blindSpot(regions, count) {
   return count >= 3 && known.length === 1 ? REGIONS[known[0]].label : null;
 }
 
+// ---------- Sharing ----------
+function regionNames(regions) {
+  const names = Object.keys(regions || {}).filter((k) => k !== "other" && k !== "global" && REGIONS[k]).map((k) => REGIONS[k].label);
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0] || "";
+}
+function shareText(s) {
+  const where = regionNames(s.regions);
+  return `${s.title}\n\nSee how ${s.article_count} outlet${s.article_count === 1 ? "" : "s"}${where ? ` in ${where}` : ""} cover it, side by side, on Newspaper Readers Square:`;
+}
+
 // ---------- Section tabs (Top stories / Business, with Nigeria and Global filters) ----------
 function renderSectionTabs(el, section, scope) {
   if (!el) return;
@@ -111,7 +121,7 @@ async function initHome() {
       const tile = window.NRSDaily ? NRSDaily.storyTile(s, REGIONS) : "";
       return `<article class="card story-card">${tile}<div class="story-body">
         <h2><a href="story.html?id=${encodeURIComponent(s.id)}">${esc(s.title)}</a></h2>
-        <div class="meta">${s.article_count} outlet${s.article_count === 1 ? "" : "s"} · updated ${ago(s.last_seen)}</div>
+        <div class="meta">${s.article_count} outlet${s.article_count === 1 ? "" : "s"} · updated ${ago(s.last_seen)}${window.NRSShare ? ` · ${NRSShare.buttons(`${location.origin}/story?id=${s.id}`, shareText(s), { compact: true })}` : ""}</div>
         ${spreadBar(s.regions)}
         <div style="margin-top:8px">
           ${s.fact_check_count ? `<span class="badge fc">Claim rated by fact-checkers</span>` : ""}
@@ -160,6 +170,8 @@ async function initStory() {
       <div class="meta">${story.article_count} outlets · first seen ${ago(story.first_seen)}</div>
       ${spreadBar(story.regions)}
       ${bs ? `<p><span class="badge blind">Only covered in ${esc(bs)}</span> Outlets elsewhere have not reported this yet.</p>` : ""}
+      ${window.NRSShare ? `${NRSShare.buttons(`${location.origin}/story?id=${story.id}`, shareText(story))}
+        <button type="button" class="share-btn" id="story-image">Share as picture</button>` : ""}
       <h2>Fact-checks</h2>
       ${checks.length ? checks.map((c) => `
         <div class="card factcheck">
@@ -180,6 +192,11 @@ async function initStory() {
           <div class="meta">${esc(a.sources?.name || a.source_domain)}${a.sources ? ` · ${esc(a.sources.country)} · ${esc(OWNERSHIP[a.sources.ownership] || a.sources.ownership)}` : ""} · ${ago(a.published_at)}</div>
           ${a.snippet ? `<div>${esc(a.snippet)}</div>` : ""}
         </div>`).join("")}</section>`).join("")}`;
+    const imgBtn = document.getElementById("story-image");
+    if (imgBtn) imgBtn.addEventListener("click", () => {
+      const names = regionNames(story.regions);
+      NRSShare.shareCanvas(NRSShare.storyCard(story, names), "every-side.png", shareText(story), `${location.origin}/story?id=${story.id}`);
+    });
   } catch (e) {
     root.innerHTML = `<p class="empty">Could not load this story: ${esc(e.message)}</p>`;
   }

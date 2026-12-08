@@ -1,0 +1,12 @@
+{
+  "name": "newspaper-readers-square",
+  "private": true,
+  "description": "Pins the Cloudflare deploy tool version. The website itself has no build step.",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.20.0"
+  }
+}
