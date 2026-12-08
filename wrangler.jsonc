@@ -2,6 +2,8 @@
 {
   "name": "newspaper-readers-square",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./web",
     "not_found_handling": "404-page"
