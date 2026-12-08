@@ -150,15 +150,23 @@ def refresh_titles(conn, story_ids: set[int]) -> None:
 
 
 def attach_fact_checks(conn, story_ids: set[int]) -> None:
+    """Look up published fact-check ratings for well-covered stories.
+
+    Checks stories touched this run plus the biggest recent stories not checked in the last 6 hours,
+    at most 40 per run to stay well inside the free API quota.
+    """
+    if not os.environ.get("GOOGLE_FACTCHECK_API_KEY"):
+        log.info("Google fact-check key not set; skipping claim ratings")
+        return
     with conn.cursor() as cur:
         cur.execute(
-            "select id, title from stories where id = any(%s) and article_count >= %s",
-            (list(story_ids), FACTCHECK_MIN_ARTICLES),
+            """select id, title from stories
+               where article_count >= %s and last_seen > now() - interval '2 days'
+                 and (id = any(%s) or factchecked_at is null or factchecked_at < now() - interval '6 hours')
+               order by article_count desc limit 40""",
+            (FACTCHECK_MIN_ARTICLES, list(story_ids)),
         )
         rows = cur.fetchall()
-        if not os.environ.get("GOOGLE_FACTCHECK_API_KEY"):
-            log.info("Google fact-check key not set; skipping claim ratings")
-            return
         found = 0
         for sid, title in rows:
             matches = search_fact_checks(title)
@@ -169,7 +177,8 @@ def attach_fact_checks(conn, story_ids: set[int]) -> None:
                        values (%s, %s, %s, %s, %s, %s, %s) on conflict (story_id, review_url) do nothing""",
                     (sid, fc["claim_text"], fc["claimant"], fc["publisher"], fc["rating"], fc["review_url"], fc["review_date"]),
                 )
-        log.info("Google fact-check lookups: %d stories checked, %d ratings found", len(rows), found)
+            cur.execute("update stories set factchecked_at = now() where id = %s", (sid,))
+    log.info("Google fact-check lookups: %d stories checked, %d ratings found", len(rows), found)
 
 
 def main() -> int:

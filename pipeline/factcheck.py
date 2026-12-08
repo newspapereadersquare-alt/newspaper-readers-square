@@ -43,12 +43,16 @@ def search_fact_checks(story_title: str, max_age_days: int = 60, min_overlap: fl
     query = " ".join(_keywords(story_title))
     if not query:
         return []
-    resp = requests.get(CLAIM_SEARCH_URL, params={
-        "query": query,
-        "maxAgeDays": max_age_days,
-        "pageSize": 10,
-        "key": api_key,
-    }, timeout=20)
+    try:
+        resp = requests.get(CLAIM_SEARCH_URL, params={
+            "query": query,
+            "maxAgeDays": max_age_days,
+            "pageSize": 10,
+            "key": api_key,
+        }, timeout=20)
+    except requests.RequestException as e:
+        log.warning("Google Fact Check API request failed: %s", type(e).__name__)
+        return []
     if resp.status_code != 200:
         log.warning("Google Fact Check API returned %s: %s", resp.status_code, resp.text[:200])
         return []

@@ -46,6 +46,9 @@ left join lateral (
 where s.last_seen > now() - interval '3 days'
 group by s.id;
 
+-- 2026-12-08: remember when each story was last checked against Google's fact-check index
+alter table stories add column if not exists factchecked_at timestamptz;
+
 -- Make sure the website's public role can read the rebuilt view and the fact-check table.
 do $$ begin
   if exists (select 1 from pg_roles where rolname = 'anon') then
