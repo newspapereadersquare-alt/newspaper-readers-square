@@ -20,7 +20,7 @@ Every side of the news, with independent fact-checks. Groups global coverage of 
    - `GOOGLE_FACTCHECK_API_KEY` (optional): a Google Cloud API key with the Fact Check Tools API enabled.
    Then open the Actions tab and run "News pipeline" once by hand.
 3. **Website:** fill in `web/config.js` with the Supabase project URL and anon key (Settings > API). The anon key is safe to publish: the database only lets it read.
-4. **Cloudflare Pages:** create a project from the GitHub repository, with build command empty and output directory `web`.
+4. **Cloudflare:** create a Worker connected to this GitHub repository (deploy command `npx wrangler deploy`). `wrangler.jsonc` tells it to serve the `web` folder. Every push to `main` redeploys the site.
 
 ## Testing locally
 
