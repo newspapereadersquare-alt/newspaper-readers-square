@@ -18,7 +18,10 @@
   };
   const STOP = new Set(("the a an and or of to in on for with at by from as is are was were be has have had it its this that after " +
     "before over under into about says said new will would could how why what who his her their our your than more most first " +
-    "last year years day days week live updates update news amid against says not out up off just".split(" ")));
+    "last year years day days week live updates update news amid against says not out up off just ready form set back top " +
+    "calls call wins win plan plans talks talk make makes made take takes gets get go goes back help near next still now " +
+    "man woman men women people two three one some all can may also being man's why where when report reports here there " +
+    "warns urges told tells seeks faces hits hit sparks spark".split(" ")));
 
   function dayIndex(d = new Date()) {
     return Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 86400000);
@@ -39,16 +42,20 @@
   }
 
   function topTopics(stories, n = 8) {
+    // A topic must appear in at least two different stories, so one title-case headline can't fill the list.
     const counts = new Map();
-    for (const s of stories.slice(0, 40)) {
+    for (const s of stories.slice(0, 60)) {
       const seen = new Set();
       for (const w of s.title.match(/[A-Z][\p{L}'’-]+/gu) || []) {
         const k = w.replace(/['’]s$/, "");
         if (k.length < 3 || STOP.has(k.toLowerCase()) || seen.has(k)) continue;
-        seen.add(k); counts.set(k, (counts.get(k) || 0) + s.article_count);
+        seen.add(k);
+        const c = counts.get(k) || { stories: 0, weight: 0 };
+        c.stories += 1; c.weight += s.article_count; counts.set(k, c);
       }
     }
-    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, n).map(([w]) => w);
+    return [...counts.entries()].filter(([, c]) => c.stories >= 2)
+      .sort((a, b) => b[1].weight - a[1].weight).slice(0, n).map(([w]) => w);
   }
 
   function heroSvg(stories, regionsMeta) {
