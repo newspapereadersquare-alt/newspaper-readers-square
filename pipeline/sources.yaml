@@ -6,8 +6,8 @@
 sources:
   # Africa
   - {id: premiumtimes, name: Premium Times, homepage: https://www.premiumtimesng.com, feed_url: https://www.premiumtimesng.com/feed, business_feed: https://www.premiumtimesng.com/business/feed, country: NG, region: africa, ownership: private, language: en}
-  - {id: punch, name: Punch, homepage: https://punchng.com, feed_url: https://punchng.com/feed/, business_feed: https://punchng.com/topics/business/feed/, country: NG, region: africa, ownership: private, language: en}
-  - {id: vanguard, name: Vanguard, homepage: https://www.vanguardngr.com, feed_url: https://www.vanguardngr.com/feed/, business_feed: https://www.vanguardngr.com/category/business/feed/, country: NG, region: africa, ownership: private, language: en}
+  - {id: punch, name: Punch, homepage: https://punchng.com, feed_url: https://punchng.com/feed/, country: NG, region: africa, ownership: private, language: en}
+  - {id: vanguard, name: Vanguard, homepage: https://www.vanguardngr.com, feed_url: https://www.vanguardngr.com/feed/, country: NG, region: africa, ownership: private, language: en}
   - {id: channelstv, name: Channels Television, homepage: https://www.channelstv.com, feed_url: https://www.channelstv.com/feed/, country: NG, region: africa, ownership: private, language: en}
   - {id: thecable, name: TheCable, homepage: https://www.thecable.ng, feed_url: https://www.thecable.ng/feed, country: NG, region: africa, ownership: private, language: en}
   - {id: dailymaverick, name: Daily Maverick, homepage: https://www.dailymaverick.co.za, feed_url: https://www.dailymaverick.co.za/dmrss/, country: ZA, region: africa, ownership: private, language: en}

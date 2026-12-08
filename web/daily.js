@@ -21,7 +21,7 @@
     "last year years day days week live updates update news amid against says not out up off just ready form set back top " +
     "calls call wins win plan plans talks talk make makes made take takes gets get go goes back help near next still now " +
     "man woman men women people two three one some all can may also being man's why where when report reports here there " +
-    "warns urges told tells seeks faces hits hit sparks spark".split(" ")));
+    "warns urges told tells seeks faces hits hit sparks spark over under after court".split(" ")));
 
   function dayIndex(d = new Date()) {
     return Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 86400000);

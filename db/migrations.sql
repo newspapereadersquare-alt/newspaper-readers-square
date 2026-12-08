@@ -55,3 +55,6 @@ do $$ begin
     grant select on story_summaries, fact_check_articles to authenticated;
   end if;
 end $$;
+
+-- 2026-12-08: Punch and Vanguard "business" feeds turned out to mirror their main feeds; untag those articles.
+update articles set section = 'general' where source_id in ('punch', 'vanguard') and section = 'business';
