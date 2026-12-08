@@ -28,6 +28,13 @@
   "vars": {
     "SUPABASE_URL": "https://mprhozdryptsvxbvspcv.supabase.co",
     "SUPABASE_KEY": "sb_publishable_7e_5rgZ3xaFiBsCsGS3k-w_jMmGU079"
+  },
+  // Branch previews read the same public, read-only data.
+  "previews": {
+    "vars": {
+      "SUPABASE_URL": "https://mprhozdryptsvxbvspcv.supabase.co",
+      "SUPABASE_KEY": "sb_publishable_7e_5rgZ3xaFiBsCsGS3k-w_jMmGU079"
+    }
   }
   // Optional secret, set in the Cloudflare dashboard (Worker > Settings > Variables and Secrets):
   // GOOGLE_FACTCHECK_API_KEY, so "Is this true?" also searches Google's index of fact-checks.
