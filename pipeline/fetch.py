@@ -28,6 +28,7 @@ class RawArticle:
     source_domain: str
     source_id: str | None = None
     language: str | None = None
+    section: str = "general"  # general | business
 
 
 def _clean(text: str | None) -> str:
@@ -44,9 +45,9 @@ def _domain(url: str) -> str:
     return host[4:] if host.startswith("www.") else host
 
 
-def fetch_rss(source: dict, max_age_hours: int = 48) -> list[RawArticle]:
-    """Read one source's RSS feed. Returns recent items only."""
-    resp = requests.get(source["feed_url"], headers={"User-Agent": USER_AGENT}, timeout=20)
+def fetch_rss(source: dict, max_age_hours: int = 48, url: str | None = None, section: str = "general") -> list[RawArticle]:
+    """Read one of a source's RSS feeds (general by default). Returns recent items only."""
+    resp = requests.get(url or source["feed_url"], headers={"User-Agent": USER_AGENT}, timeout=20)
     resp.raise_for_status()
     feed = feedparser.parse(resp.content)
     cutoff = datetime.now(timezone.utc) - timedelta(hours=max_age_hours)
@@ -68,6 +69,7 @@ def fetch_rss(source: dict, max_age_hours: int = 48) -> list[RawArticle]:
             source_domain=_domain(link),
             source_id=source["id"],
             language=source.get("language"),
+            section=section,
         ))
     return out
 

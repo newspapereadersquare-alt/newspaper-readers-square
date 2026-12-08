@@ -45,3 +45,9 @@ header { border-top:4px solid var(--theme-accent, var(--accent)); }
 .story-card .tile { flex:0 0 auto; border-radius:10px; }
 .story-body { flex:1 1 auto; min-width:0; }
 @media (max-width:520px) { .story-card .tile { width:52px; height:52px; } .hero-title { font-size:18px; } }
+
+/* ---------- Section tabs ---------- */
+.tabs { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 12px; }
+.tabs .tab { padding:6px 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); text-decoration:none; font-weight:600; font-size:15px; }
+.tabs .tab.on { background:var(--theme-accent, var(--accent)); border-color:var(--theme-accent, var(--accent)); color:#fff; }
+.tabs.sub .tab { font-size:13px; padding:4px 12px; font-weight:500; }

@@ -95,3 +95,5 @@ left join lateral (
 ) r on true
 where s.last_seen > now() - interval '3 days'
 group by s.id;
+
+-- Later changes live in db/migrations.sql, which the pipeline applies automatically.

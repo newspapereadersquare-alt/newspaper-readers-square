@@ -67,14 +67,41 @@ function blindSpot(regions, count) {
   return count >= 3 && known.length === 1 ? REGIONS[known[0]].label : null;
 }
 
+// ---------- Section tabs (Top stories / Business, with Nigeria and Global filters) ----------
+function renderSectionTabs(el, section, scope) {
+  if (!el) return;
+  const tab = (href, label, on) => `<a href="${href}" class="tab${on ? " on" : ""}"${on ? ' aria-current="page"' : ""}>${label}</a>`;
+  el.innerHTML = `<nav class="tabs" aria-label="Sections">
+      ${tab("/", "Top stories", section === "top")}
+      ${tab("/?section=business", "Business", section === "business")}
+    </nav>
+    ${section === "business" ? `<nav class="tabs sub" aria-label="Business filter">
+      ${tab("/?section=business", "All business", scope === "all")}
+      ${tab("/?section=business&scope=nigeria", "Nigeria", scope === "nigeria")}
+      ${tab("/?section=business&scope=global", "Global", scope === "global")}
+    </nav>` : ""}`;
+}
+
 // ---------- Home page ----------
 async function initHome() {
   const list = document.getElementById("stories");
   const prefBox = document.getElementById("prefs");
   let stories = [];
+  const params = new URLSearchParams(location.search);
+  const section = params.get("section") === "business" ? "business" : "top";
+  const scope = ["nigeria", "global"].includes(params.get("scope")) ? params.get("scope") : "all";
+  renderSectionTabs(document.getElementById("sections"), section, scope);
+  const inView = (s) => {
+    if (section !== "business") return true;
+    const isBusiness = (s.business_count || 0) > 0 && s.business_count * 3 >= s.article_count;
+    if (!isBusiness) return false;
+    if (scope === "nigeria") return (s.nigeria_count || 0) > 0;
+    if (scope === "global") return s.article_count > (s.nigeria_count || 0);
+    return true;
+  };
   const draw = () => {
     const prefs = loadPrefs();
-    const scored = stories.map((s) => {
+    const scored = stories.filter(inView).map((s) => {
       const weighted = Object.entries(s.regions).reduce((sum, [k, n]) => sum + n * WEIGHTS[prefs[k] || "normal"], 0);
       const hours = (Date.now() - new Date(s.last_seen)) / 3600000;
       return { ...s, score: weighted / Math.pow(hours + 2, 1.3) };
@@ -90,7 +117,7 @@ async function initHome() {
           ${s.fact_check_count ? `<span class="badge fc">Fact-checked by independent fact-checkers</span>` : ""}
           ${bs ? `<span class="badge blind">Only covered in ${esc(bs)}</span>` : ""}
         </div></div></article>`;
-    }).join("") : `<p class="empty">No stories yet. The news job runs every 30 minutes.</p>`;
+    }).join("") : `<p class="empty">${section === "business" ? "No business stories in this view yet." : "No stories yet."} The news job runs every 30 minutes.</p>`;
   };
   renderPrefs(prefBox, draw);
   try {

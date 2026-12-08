@@ -33,6 +33,14 @@ def load_sources() -> list[dict]:
     return yaml.safe_load(path.read_text())["sources"]
 
 
+def ensure_schema(conn) -> None:
+    """Apply db/migrations.sql (idempotent) so schema updates need no manual steps in Supabase."""
+    path = Path(__file__).resolve().parent.parent / "db" / "migrations.sql"
+    if path.exists():
+        conn.execute(path.read_text())
+        conn.commit()
+
+
 def upsert_sources(conn, sources: list[dict]) -> None:
     with conn.cursor() as cur:
         for s in sources:
@@ -50,12 +58,15 @@ def upsert_sources(conn, sources: list[dict]) -> None:
 def collect(sources: list[dict]) -> list[RawArticle]:
     articles: list[RawArticle] = []
     for s in sources:
-        if not s.get("feed_url"):  # e.g. wires without a public feed; matched via GDELT instead
-            continue
-        try:
-            articles.extend(fetch_rss(s))
-        except Exception as e:  # one broken feed must not stop the run
-            log.warning("feed failed %s: %s", s["id"], e)
+        # A source may have a general feed, a business feed, or both. Wires without a public feed
+        # are matched via GDELT instead.
+        for url, section in ((s.get("feed_url"), "general"), (s.get("business_feed"), "business")):
+            if not url:
+                continue
+            try:
+                articles.extend(fetch_rss(s, url=url, section=section))
+            except Exception as e:  # one broken feed must not stop the run
+                log.warning("feed failed %s (%s): %s", s["id"], section, e)
     try:
         articles.extend(fetch_gdelt())
     except Exception as e:
@@ -75,13 +86,16 @@ def new_only(conn, articles: list[RawArticle]) -> list[RawArticle]:
     with conn.cursor() as cur:
         cur.execute("select url from articles where url = any(%s)", (urls,))
         seen = {r[0] for r in cur.fetchall()}
-    out, batch_seen = [], set()
+    out: dict[str, RawArticle] = {}
     for a in articles:
-        if a.url in seen or a.url in batch_seen:
+        if a.url in seen:
             continue
-        batch_seen.add(a.url)
-        out.append(a)
-    return out
+        if a.url in out:
+            if a.section == "business":  # same article in a general and a business feed
+                out[a.url].section = "business"
+            continue
+        out[a.url] = a
+    return list(out.values())
 
 
 def assign_to_stories(conn, articles: list[RawArticle], vectors: np.ndarray) -> set[int]:
@@ -113,9 +127,9 @@ def assign_to_stories(conn, articles: list[RawArticle], vectors: np.ndarray) -> 
                 )
                 story_id = cur.fetchone()[0]
             cur.execute(
-                """insert into articles (url, source_id, source_domain, title, snippet, language, published_at, embedding, story_id)
-                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s) on conflict (url) do nothing""",
-                (a.url, a.source_id, a.source_domain, a.title, a.snippet, a.language, a.published_at, v, story_id),
+                """insert into articles (url, source_id, source_domain, title, snippet, language, published_at, embedding, story_id, section)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) on conflict (url) do nothing""",
+                (a.url, a.source_id, a.source_domain, a.title, a.snippet, a.language, a.published_at, v, story_id, a.section),
             )
             touched.add(story_id)
     return touched
@@ -153,6 +167,7 @@ def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     sources = load_sources()
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+        ensure_schema(conn)
         register_vector(conn)
         upsert_sources(conn, sources)
         articles = new_only(conn, collect(sources))

@@ -1,31 +1,36 @@
 # Starter source list for Newspaper Readers Square.
 # Facts only for now: country, region, ownership. Leaning labels are added later,
 # each with a written reason and links, after review.
+# business_feed: optional second feed; its articles are tagged as business news.
 # ownership: public (publicly funded, editorially independent) | private | state (government-controlled) | nonprofit
 sources:
   # Africa
-  - {id: premiumtimes, name: Premium Times, homepage: https://www.premiumtimesng.com, feed_url: https://www.premiumtimesng.com/feed, country: NG, region: africa, ownership: private, language: en}
-  - {id: punch, name: Punch, homepage: https://punchng.com, feed_url: https://punchng.com/feed/, country: NG, region: africa, ownership: private, language: en}
-  - {id: vanguard, name: Vanguard, homepage: https://www.vanguardngr.com, feed_url: https://www.vanguardngr.com/feed/, country: NG, region: africa, ownership: private, language: en}
-  - {id: channelstv, name: Channels Television, homepage: https://www.channelstv.com, feed_url: https://www.channelstv.com/feed/, country: NG, region: africa, ownership: private, language: en}
+  - {id: premiumtimes, name: Premium Times, homepage: https://www.premiumtimesng.com, feed_url: https://www.premiumtimesng.com/feed, business_feed: https://www.premiumtimesng.com/business/feed, country: NG, region: africa, ownership: private, language: en}
+  - {id: punch, name: Punch, homepage: https://punchng.com, feed_url: https://punchng.com/feed/, business_feed: https://punchng.com/topics/business/feed/, country: NG, region: africa, ownership: private, language: en}
+  - {id: vanguard, name: Vanguard, homepage: https://www.vanguardngr.com, feed_url: https://www.vanguardngr.com/feed/, business_feed: https://www.vanguardngr.com/category/business/feed/, country: NG, region: africa, ownership: private, language: en}
+  - {id: channelstv, name: Channels Television, homepage: https://www.channelstv.com, feed_url: https://www.channelstv.com/feed/, business_feed: https://www.channelstv.com/category/business/feed/, country: NG, region: africa, ownership: private, language: en}
   - {id: thecable, name: TheCable, homepage: https://www.thecable.ng, feed_url: https://www.thecable.ng/feed, country: NG, region: africa, ownership: private, language: en}
-  - {id: dailymaverick, name: Daily Maverick, homepage: https://www.dailymaverick.co.za, feed_url: https://www.dailymaverick.co.za/dmrss/, country: ZA, region: africa, ownership: private, language: en}
-  - {id: news24, name: News24, homepage: https://www.news24.com, feed_url: https://feeds.news24.com/articles/news24/TopStories/rss  # TODO: host no longer resolves; find new feed, country: ZA, region: africa, ownership: private, language: en}
+  - {id: dailymaverick, name: Daily Maverick, homepage: https://www.dailymaverick.co.za, feed_url: https://www.dailymaverick.co.za/dmrss/, business_feed: https://www.dailymaverick.co.za/section/business-maverick/feed/, country: ZA, region: africa, ownership: private, language: en}
+  # TODO: the News24 feed host stopped resolving; find its new feed.
+  - {id: news24, name: News24, homepage: https://www.news24.com, feed_url: https://feeds.news24.com/articles/news24/TopStories/rss, country: ZA, region: africa, ownership: private, language: en}
   - {id: nation_ke, name: Nation (Kenya), homepage: https://nation.africa, feed_url: https://nation.africa/kenya/rss.xml, country: KE, region: africa, ownership: private, language: en}
   - {id: myjoyonline, name: MyJoyOnline, homepage: https://www.myjoyonline.com, feed_url: https://www.myjoyonline.com/feed/, country: GH, region: africa, ownership: private, language: en}
   - {id: ahram, name: Ahram Online, homepage: https://english.ahram.org.eg, feed_url: https://english.ahram.org.eg/rss.ashx, country: EG, region: africa, ownership: state, language: en}
+  - {id: businessday, name: BusinessDay, homepage: https://businessday.ng, feed_url: null, business_feed: https://businessday.ng/feed/, country: NG, region: africa, ownership: private, language: en}
+  - {id: nairametrics, name: Nairametrics, homepage: https://nairametrics.com, feed_url: null, business_feed: https://nairametrics.com/feed/, country: NG, region: africa, ownership: private, language: en}
   # Europe
-  - {id: bbc, name: BBC News, homepage: https://www.bbc.co.uk, feed_url: https://feeds.bbci.co.uk/news/world/rss.xml, country: GB, region: europe, ownership: public, language: en}
-  - {id: guardian, name: The Guardian, homepage: https://www.theguardian.com, feed_url: https://www.theguardian.com/world/rss, country: GB, region: europe, ownership: nonprofit, language: en}
+  - {id: bbc, name: BBC News, homepage: https://www.bbc.co.uk, feed_url: https://feeds.bbci.co.uk/news/world/rss.xml, business_feed: https://feeds.bbci.co.uk/news/business/rss.xml, country: GB, region: europe, ownership: public, language: en}
+  - {id: guardian, name: The Guardian, homepage: https://www.theguardian.com, feed_url: https://www.theguardian.com/world/rss, business_feed: https://www.theguardian.com/business/rss, country: GB, region: europe, ownership: nonprofit, language: en}
   - {id: telegraph, name: The Telegraph, homepage: https://www.telegraph.co.uk, feed_url: https://www.telegraph.co.uk/news/rss.xml, country: GB, region: europe, ownership: private, language: en}
-  - {id: dw, name: Deutsche Welle, homepage: https://www.dw.com, feed_url: https://rss.dw.com/rdf/rss-en-all, country: DE, region: europe, ownership: public, language: en}
+  - {id: dw, name: Deutsche Welle, homepage: https://www.dw.com, feed_url: https://rss.dw.com/rdf/rss-en-all, business_feed: https://rss.dw.com/rdf/rss-en-bus, country: DE, region: europe, ownership: public, language: en}
   - {id: france24, name: France 24, homepage: https://www.france24.com, feed_url: https://www.france24.com/en/rss, country: FR, region: europe, ownership: public, language: en}
   - {id: rt, name: RT, homepage: https://www.rt.com, feed_url: https://www.rt.com/rss/news/, country: RU, region: europe, ownership: state, language: en}
   # North America
-  - {id: npr, name: NPR, homepage: https://www.npr.org, feed_url: https://feeds.npr.org/1004/rss.xml, country: US, region: north_america, ownership: nonprofit, language: en}
+  - {id: npr, name: NPR, homepage: https://www.npr.org, feed_url: https://feeds.npr.org/1004/rss.xml, business_feed: https://feeds.npr.org/1006/rss.xml, country: US, region: north_america, ownership: nonprofit, language: en}
   - {id: foxnews, name: Fox News, homepage: https://www.foxnews.com, feed_url: https://moxie.foxnews.com/google-publisher/world.xml, country: US, region: north_america, ownership: private, language: en}
-  - {id: nytimes, name: The New York Times, homepage: https://www.nytimes.com, feed_url: https://rss.nytimes.com/services/xml/rss/nyt/World.xml, country: US, region: north_america, ownership: private, language: en}
+  - {id: nytimes, name: The New York Times, homepage: https://www.nytimes.com, feed_url: https://rss.nytimes.com/services/xml/rss/nyt/World.xml, business_feed: https://rss.nytimes.com/services/xml/rss/nyt/Business.xml, country: US, region: north_america, ownership: private, language: en}
   - {id: cbc, name: CBC News, homepage: https://www.cbc.ca, feed_url: https://www.cbc.ca/webfeed/rss/rss-world, country: CA, region: north_america, ownership: public, language: en}
+  - {id: cnbc, name: CNBC, homepage: https://www.cnbc.com, feed_url: null, business_feed: https://www.cnbc.com/id/10001147/device/rss/rss.html, country: US, region: north_america, ownership: private, language: en}
   # Latin America
   - {id: mercopress, name: MercoPress, homepage: https://en.mercopress.com, feed_url: https://en.mercopress.com/rss/, country: UY, region: latin_america, ownership: private, language: en}
   - {id: batimes, name: Buenos Aires Times, homepage: https://www.batimes.com.ar, feed_url: https://www.batimes.com.ar/feed, country: AR, region: latin_america, ownership: private, language: en}
@@ -34,8 +39,8 @@ sources:
   - {id: timesofisrael, name: The Times of Israel, homepage: https://www.timesofisrael.com, feed_url: https://www.timesofisrael.com/feed/, country: IL, region: middle_east, ownership: private, language: en}
   - {id: middleeasteye, name: Middle East Eye, homepage: https://www.middleeasteye.net, feed_url: https://www.middleeasteye.net/rss, country: GB, region: middle_east, ownership: private, language: en}
   # Asia
-  - {id: thehindu, name: The Hindu, homepage: https://www.thehindu.com, feed_url: https://www.thehindu.com/news/international/feeder/default.rss, country: IN, region: asia, ownership: private, language: en}
-  - {id: scmp, name: South China Morning Post, homepage: https://www.scmp.com, feed_url: https://www.scmp.com/rss/91/feed, country: HK, region: asia, ownership: private, language: en}
+  - {id: thehindu, name: The Hindu, homepage: https://www.thehindu.com, feed_url: https://www.thehindu.com/news/international/feeder/default.rss, business_feed: https://www.thehindu.com/business/feeder/default.rss, country: IN, region: asia, ownership: private, language: en}
+  - {id: scmp, name: South China Morning Post, homepage: https://www.scmp.com, feed_url: https://www.scmp.com/rss/91/feed, business_feed: https://www.scmp.com/rss/92/feed, country: HK, region: asia, ownership: private, language: en}
   - {id: globaltimes, name: Global Times, homepage: https://www.globaltimes.cn, feed_url: https://www.globaltimes.cn/rss/outbrain.xml, country: CN, region: asia, ownership: state, language: en}
   - {id: japantimes, name: The Japan Times, homepage: https://www.japantimes.co.jp, feed_url: https://www.japantimes.co.jp/feed/, country: JP, region: asia, ownership: private, language: en}
   - {id: dawn, name: Dawn, homepage: https://www.dawn.com, feed_url: https://www.dawn.com/feeds/home, country: PK, region: asia, ownership: private, language: en}
