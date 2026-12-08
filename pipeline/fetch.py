@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import html
 import re
+import time
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
@@ -81,7 +82,11 @@ def fetch_gdelt(query: str = "sourcelang:english", timespan: str = "2h", max_rec
         "maxrecords": max_records,
         "sort": "datedesc",
     }
-    resp = requests.get(GDELT_URL, params=params, headers={"User-Agent": USER_AGENT}, timeout=30)
+    for attempt in range(3):  # GDELT allows about one request every 5 seconds per IP; shared CI IPs hit 429
+        resp = requests.get(GDELT_URL, params=params, headers={"User-Agent": USER_AGENT}, timeout=30)
+        if resp.status_code != 429:
+            break
+        time.sleep(10 * (attempt + 1))
     resp.raise_for_status()
     try:
         data = resp.json()

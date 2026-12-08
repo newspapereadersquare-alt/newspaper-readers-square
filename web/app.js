@@ -30,7 +30,7 @@ function ago(iso) {
 async function api(path) {
   const { supabaseUrl, supabaseAnonKey } = window.NRS_CONFIG;
   const res = await fetch(`${supabaseUrl}/rest/v1/${path}`, {
-    headers: { apikey: supabaseAnonKey, Authorization: `Bearer ${supabaseAnonKey}` },
+    headers: { apikey: supabaseAnonKey },
   });
   if (!res.ok) throw new Error(`Request failed (${res.status})`);
   return res.json();

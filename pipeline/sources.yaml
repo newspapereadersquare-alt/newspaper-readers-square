@@ -10,7 +10,7 @@ sources:
   - {id: channelstv, name: Channels Television, homepage: https://www.channelstv.com, feed_url: https://www.channelstv.com/feed/, country: NG, region: africa, ownership: private, language: en}
   - {id: thecable, name: TheCable, homepage: https://www.thecable.ng, feed_url: https://www.thecable.ng/feed, country: NG, region: africa, ownership: private, language: en}
   - {id: dailymaverick, name: Daily Maverick, homepage: https://www.dailymaverick.co.za, feed_url: https://www.dailymaverick.co.za/dmrss/, country: ZA, region: africa, ownership: private, language: en}
-  - {id: news24, name: News24, homepage: https://www.news24.com, feed_url: https://feeds.news24.com/articles/news24/TopStories/rss, country: ZA, region: africa, ownership: private, language: en}
+  - {id: news24, name: News24, homepage: https://www.news24.com, feed_url: https://feeds.news24.com/articles/news24/TopStories/rss  # TODO: host no longer resolves; find new feed, country: ZA, region: africa, ownership: private, language: en}
   - {id: nation_ke, name: Nation (Kenya), homepage: https://nation.africa, feed_url: https://nation.africa/kenya/rss.xml, country: KE, region: africa, ownership: private, language: en}
   - {id: myjoyonline, name: MyJoyOnline, homepage: https://www.myjoyonline.com, feed_url: https://www.myjoyonline.com/feed/, country: GH, region: africa, ownership: private, language: en}
   - {id: ahram, name: Ahram Online, homepage: https://english.ahram.org.eg, feed_url: https://english.ahram.org.eg/rss.ashx, country: EG, region: africa, ownership: state, language: en}
