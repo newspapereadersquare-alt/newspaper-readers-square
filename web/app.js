@@ -81,19 +81,25 @@ async function initHome() {
     }).sort((a, b) => b.score - a.score).slice(0, 60);
     list.innerHTML = scored.length ? scored.map((s) => {
       const bs = blindSpot(s.regions, s.article_count);
-      return `<article class="card">
+      const tile = window.NRSDaily ? NRSDaily.storyTile(s, REGIONS) : "";
+      return `<article class="card story-card">${tile}<div class="story-body">
         <h2><a href="story.html?id=${encodeURIComponent(s.id)}">${esc(s.title)}</a></h2>
         <div class="meta">${s.article_count} outlet${s.article_count === 1 ? "" : "s"} · updated ${ago(s.last_seen)}</div>
         ${spreadBar(s.regions)}
         <div style="margin-top:8px">
           ${s.fact_check_count ? `<span class="badge fc">Fact-checked by independent fact-checkers</span>` : ""}
           ${bs ? `<span class="badge blind">Only covered in ${esc(bs)}</span>` : ""}
-        </div></article>`;
+        </div></div></article>`;
     }).join("") : `<p class="empty">No stories yet. The news job runs every 30 minutes.</p>`;
   };
   renderPrefs(prefBox, draw);
   try {
     stories = await api("story_summaries?select=*&order=last_seen.desc&limit=300");
+    const hero = document.getElementById("hero");
+    if (hero && window.NRSDaily) {
+      const ranked = [...stories].sort((a, b) => b.article_count - a.article_count);
+      NRSDaily.renderHero(hero, ranked, REGIONS);
+    }
     draw();
   } catch (e) {
     list.innerHTML = `<p class="empty">Could not load stories: ${esc(e.message)}</p>`;
@@ -120,6 +126,7 @@ async function initStory() {
       .sort((a, b) => WEIGHTS[prefs[b] || "normal"] - WEIGHTS[prefs[a] || "normal"]);
     const bs = blindSpot(story.regions, story.article_count);
     root.innerHTML = `
+      ${window.NRSDaily ? `<div style="float:right;margin:0 0 12px 16px">${NRSDaily.storyTile(story, REGIONS, 110)}</div>` : ""}
       <h1 style="margin-top:0">${esc(story.title)}</h1>
       <div class="meta">${story.article_count} outlets · first seen ${ago(story.first_seen)}</div>
       ${spreadBar(story.regions)}

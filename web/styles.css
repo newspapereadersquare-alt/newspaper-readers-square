@@ -31,3 +31,17 @@ details.prefbox summary { cursor:pointer; font-weight:600; }
 .factcheck { border-left:4px solid var(--accent); }
 .empty { color:var(--muted); }
 footer { color:var(--muted); font-size:13px; padding:24px 0; border-top:1px solid var(--line); }
+
+/* ---------- Daily graphics ---------- */
+header { border-top:4px solid var(--theme-accent, var(--accent)); }
+.hero { background:var(--theme-bg, #fff); color:var(--theme-ink, var(--ink)); border-radius:14px; overflow:hidden; margin-bottom:16px; border:1px solid var(--line); }
+.hero-head { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; padding:16px 18px 4px; flex-wrap:wrap; }
+.hero-date { font-size:13px; text-transform:uppercase; letter-spacing:.06em; opacity:.75; }
+.hero-title { margin:2px 0 0; font-size:22px; }
+.hero-theme { font-size:12px; opacity:.7; }
+.hero-topics { padding:4px 18px 16px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:14px; }
+.hero-topics .topic { background:var(--theme-soft, #eee); padding:3px 10px; border-radius:999px; font-weight:600; }
+.story-card { display:flex; gap:14px; align-items:flex-start; }
+.story-card .tile { flex:0 0 auto; border-radius:10px; }
+.story-body { flex:1 1 auto; min-width:0; }
+@media (max-width:520px) { .story-card .tile { width:52px; height:52px; } .hero-title { font-size:18px; } }
