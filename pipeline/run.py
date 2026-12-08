@@ -18,6 +18,7 @@ from pgvector.psycopg import register_vector
 from sentence_transformers import SentenceTransformer
 
 from factcheck import search_fact_checks
+from factcheck_feeds import save_and_link
 from fetch import RawArticle, _domain, fetch_gdelt, fetch_rss
 
 MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"  # 384-dim, multilingual
@@ -172,15 +173,19 @@ def main() -> int:
         upsert_sources(conn, sources)
         articles = new_only(conn, collect(sources))
         log.info("new articles: %d", len(articles))
-        if not articles:
-            return 0
         model = SentenceTransformer(MODEL_NAME)
+        if not articles:
+            log.info("new fact-checks: %d", save_and_link(conn, model))
+            conn.commit()
+            return 0
         texts = [f"{a.title}. {a.snippet}".strip() for a in articles]
         vectors = model.encode(texts, normalize_embeddings=True, batch_size=64, show_progress_bar=False)
         touched = assign_to_stories(conn, articles, vectors)
         refresh_titles(conn, touched)
         conn.commit()
         attach_fact_checks(conn, touched)
+        conn.commit()
+        log.info("new fact-checks: %d", save_and_link(conn, model))
         conn.commit()
         log.info("stories touched: %d", len(touched))
     return 0

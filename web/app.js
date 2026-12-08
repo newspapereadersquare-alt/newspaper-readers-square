@@ -114,7 +114,8 @@ async function initHome() {
         <div class="meta">${s.article_count} outlet${s.article_count === 1 ? "" : "s"} · updated ${ago(s.last_seen)}</div>
         ${spreadBar(s.regions)}
         <div style="margin-top:8px">
-          ${s.fact_check_count ? `<span class="badge fc">Fact-checked by independent fact-checkers</span>` : ""}
+          ${s.fact_check_count ? `<span class="badge fc">Claim rated by fact-checkers</span>` : ""}
+          ${!s.fact_check_count && s.related_fact_check_count ? `<span class="badge fc">Related fact-check</span>` : ""}
           ${bs ? `<span class="badge blind">Only covered in ${esc(bs)}</span>` : ""}
         </div></div></article>`;
     }).join("") : `<p class="empty">${section === "business" ? "No business stories in this view yet." : "No stories yet."} The news job runs every 30 minutes.</p>`;
@@ -139,10 +140,11 @@ async function initStory() {
   const id = Number(new URLSearchParams(location.search).get("id"));
   if (!Number.isInteger(id)) { root.innerHTML = `<p class="empty">Story not found.</p>`; return; }
   try {
-    const [[story], articles, checks] = await Promise.all([
+    const [[story], articles, checks, related] = await Promise.all([
       api(`story_summaries?id=eq.${id}&select=*`),
       api(`articles?story_id=eq.${id}&select=title,url,snippet,published_at,source_domain,sources(name,region,ownership,country,leaning,leaning_reason)&order=published_at.asc`),
       api(`fact_checks?story_id=eq.${id}&select=*&order=review_date.desc.nullslast`),
+      api(`fact_check_articles?story_id=eq.${id}&select=title,url,publisher,published_at&order=published_at.desc&limit=10`).catch(() => []),
     ]);
     if (!story) { root.innerHTML = `<p class="empty">This story is older than 3 days or does not exist.</p>`; return; }
     document.title = `${story.title} · Newspaper Readers Square`;
@@ -164,7 +166,13 @@ async function initStory() {
           <div><strong>${esc(c.publisher)}</strong> rated this claim: <strong>${esc(c.rating)}</strong></div>
           <div style="margin:6px 0">"${esc(c.claim_text)}"${c.claimant ? ` <span class="meta">(claimed by ${esc(c.claimant)})</span>` : ""}</div>
           <a href="${safeUrl(c.review_url)}" target="_blank" rel="noopener">Read the fact-check</a>
-        </div>`).join("") : `<p class="empty">No published fact-check found for this story yet. That is not a verdict either way.</p>`}
+        </div>`).join("") : ""}
+      ${related.length ? `<p class="meta">These fact-checks look related to this story. They were matched automatically, so read them to see exactly which claim was checked.</p>` + related.map((r) => `
+        <div class="card factcheck">
+          <div class="meta">${esc(r.publisher)} · ${ago(r.published_at)}</div>
+          <a href="${safeUrl(r.url)}" target="_blank" rel="noopener"><strong>${esc(r.title)}</strong></a>
+        </div>`).join("") : ""}
+      ${!checks.length && !related.length ? `<p class="empty">No published fact-check found for this story yet. That is not a verdict either way.</p>` : ""}
       <h2>How outlets are covering it</h2>
       ${order.map((k) => `<section class="region card"><h3 style="margin-top:0">${REGIONS[k].label}</h3>
         ${groups[k].map((a) => `<div class="article">
@@ -177,4 +185,26 @@ async function initStory() {
   }
 }
 
-window.NRS = { initHome, initStory };
+// ---------- Fact-checks page ----------
+async function initFactChecks() {
+  const root = document.getElementById("factchecks");
+  try {
+    const rows = await api("fact_check_articles?select=title,url,publisher,published_at,story_id,stories(title)&order=published_at.desc&limit=80");
+    const pubs = [...new Set(rows.map((r) => r.publisher))].sort();
+    const filter = new URLSearchParams(location.search).get("by");
+    const shown = filter ? rows.filter((r) => r.publisher === filter) : rows;
+    root.innerHTML = `<nav class="tabs sub" aria-label="Fact-checker">
+        <a class="tab${filter ? "" : " on"}" href="/factchecks">All</a>
+        ${pubs.map((p) => `<a class="tab${p === filter ? " on" : ""}" href="/factchecks?by=${encodeURIComponent(p)}">${esc(p)}</a>`).join("")}
+      </nav>` + (shown.length ? shown.map((r) => `
+      <div class="card factcheck">
+        <div class="meta">${esc(r.publisher)} · ${ago(r.published_at)}</div>
+        <a href="${safeUrl(r.url)}" target="_blank" rel="noopener"><strong>${esc(r.title)}</strong></a>
+        ${r.story_id && r.stories ? `<div class="meta" style="margin-top:6px">Possibly related story: <a href="/story?id=${encodeURIComponent(r.story_id)}">${esc(r.stories.title)}</a></div>` : ""}
+      </div>`).join("") : `<p class="empty">No fact-checks collected yet. They are gathered every 30 minutes.</p>`);
+  } catch (e) {
+    root.innerHTML = `<p class="empty">Could not load fact-checks: ${esc(e.message)}</p>`;
+  }
+}
+
+window.NRS = { initHome, initStory, initFactChecks };

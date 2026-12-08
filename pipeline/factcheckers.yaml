@@ -1,0 +1,13 @@
+# Independent fact-checking organisations whose published fact-checks we link to.
+# We show their headline and a link; we never re-rate or summarise their verdicts.
+# Most are signatories of the IFCN Code of Principles (https://ifcncodeofprinciples.poynter.org).
+factcheckers:
+  - {id: africacheck, name: Africa Check, homepage: https://africacheck.org, feed_url: https://africacheck.org/rss.xml, country: ZA}
+  - {id: dubawa, name: Dubawa, homepage: https://dubawa.org, feed_url: https://dubawa.org/feed/, country: NG}
+  - {id: factcheckhub, name: FactCheckHub, homepage: https://factcheckhub.com, feed_url: https://factcheckhub.com/feed/, country: NG}
+  - {id: pesacheck, name: PesaCheck, homepage: https://pesacheck.org, feed_url: https://pesacheck.org/feed, country: KE}
+  - {id: afp, name: AFP Fact Check, homepage: https://factcheck.afp.com, feed_url: https://factcheck.afp.com/rss.xml, country: FR}
+  - {id: fullfact, name: Full Fact, homepage: https://fullfact.org, feed_url: https://fullfact.org/feed/, country: GB}
+  - {id: politifact, name: PolitiFact, homepage: https://www.politifact.com, feed_url: https://www.politifact.com/rss/factchecks/, country: US}
+  - {id: snopes, name: Snopes, homepage: https://www.snopes.com, feed_url: https://www.snopes.com/feed/, country: US}
+  - {id: boomlive, name: BOOM, homepage: https://www.boomlive.in, feed_url: https://www.boomlive.in/fact-check/feed, country: IN}
