@@ -7,7 +7,11 @@ from __future__ import annotations
 import os
 import re
 
+import logging
+
 import requests
+
+log = logging.getLogger("pipeline")
 
 CLAIM_SEARCH_URL = "https://factchecktools.googleapis.com/v1alpha1/claims:search"
 
@@ -46,6 +50,7 @@ def search_fact_checks(story_title: str, max_age_days: int = 60, min_overlap: fl
         "key": api_key,
     }, timeout=20)
     if resp.status_code != 200:
+        log.warning("Google Fact Check API returned %s: %s", resp.status_code, resp.text[:200])
         return []
     results = []
     for claim in resp.json().get("claims", []):

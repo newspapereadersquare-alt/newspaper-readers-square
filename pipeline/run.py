@@ -155,13 +155,21 @@ def attach_fact_checks(conn, story_ids: set[int]) -> None:
             "select id, title from stories where id = any(%s) and article_count >= %s",
             (list(story_ids), FACTCHECK_MIN_ARTICLES),
         )
-        for sid, title in cur.fetchall():
-            for fc in search_fact_checks(title):
+        rows = cur.fetchall()
+        if not os.environ.get("GOOGLE_FACTCHECK_API_KEY"):
+            log.info("Google fact-check key not set; skipping claim ratings")
+            return
+        found = 0
+        for sid, title in rows:
+            matches = search_fact_checks(title)
+            found += len(matches)
+            for fc in matches:
                 cur.execute(
                     """insert into fact_checks (story_id, claim_text, claimant, publisher, rating, review_url, review_date)
                        values (%s, %s, %s, %s, %s, %s, %s) on conflict (story_id, review_url) do nothing""",
                     (sid, fc["claim_text"], fc["claimant"], fc["publisher"], fc["rating"], fc["review_url"], fc["review_date"]),
                 )
+        log.info("Google fact-check lookups: %d stories checked, %d ratings found", len(rows), found)
 
 
 def main() -> int:
